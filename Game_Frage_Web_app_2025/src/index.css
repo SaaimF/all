@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "dmsans";
+  src: url("/fonts/DMSans-VariableFont_opsz,wght.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "dosis";
+  src: url("/fonts/Dosis-VariableFont_wght.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "inter";
+  src: url("/fonts/Inter-VariableFont_opsz\,wght.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "open-sans";
+  src: url("/fonts/OpenSans-VariableFont_wdth\,wght.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "roboto";
+  src: url("/fonts/Roboto-VariableFont_wdth\,wght.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "rubik";
+  src: url("/fonts/Rubik-VariableFont_wght.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "urbanist";
+  src: url("/fonts/Urbanist-VariableFont_wght.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "vampire";
+  src: url("/public/fonts/Vampire\ Wars.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "poppins";
+  src: url("/public/fonts/Poppins-Light.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@theme {
+  --font-dmSans: "dmsans";
+  --font-doSis: "dosis";
+  --font-inter: "inter";
+  --font-openSans: "open-sans";
+  --font-roboto: "roboto";
+  --font-rubik: "rubik";
+  --font-urbanist: "urbanist";
+  --font-vampire: "vampire";
+  --font-poppins: "poppins";
+}
+
+@theme {
+  --color-yellow: #e6bb4e;
+  --color-moonGlow: #ffffd6;
+  --color-goldenrod: #eed37b;
+  --color-darkblues: #2e384d;
+  --color-main: #121212;
+  --color-whiteSmoke: #f4f4f4;
+  --color-jasper: #e03a3a;
+  --color-talishBlue: #f4f6fc;
+  --color-boulder: #777777;
+  --color-frenchGray: #bebebe;
+  --color-balticSea: #1f222a;
+  --color-supernova: #ffc700;
+  --color-torchRed: #f0142f;
+  --color-lightGray: #d9d9d9;
+  --color-coralRed: #ef4444;
+  --color-lightpink: #fecaca;
+  --color-alineGreen: #52c41a;
+  --color-lightSega: #b7eb8f;
+  --color-bianca: #f6ffed;
+  --color-mercury: #e5e5e5;
+  --color-whiteColor: #EDEDED;
+  --color-blackColor: #000000;
+  --color-lightGray: #EEEEEE;
+  --color-lightRed: #FF2F2F;
+  --color-ceramic: #dbdbdb6e;
+  --color-Vibrant: #07DB0E;
+  --color-Moderate: #FFA52F;
+  --color-Blue: #1E5EFF;
+}
+
+body {
+  background-color: #121212;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+/* globals.css */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* For Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #e6bb4e #121212;
+}
+
+
+@layer utilities {
+  .main-heading {
+    @apply lg:text-[60px] md:text-[40px] text-[20px] lg:leading-[75px] md:leading-[40px] sm:leading-[20px];
+  }
+  .sub-heading {
+    @apply lg:text-[48px] md:text-[30px] text-[28px] lg:leading-[60px] md:leading-[38px] sm:leading-[24px];
+  }
+  .pre-heading {
+    @apply 2xl:text-[40px] xl:text-[35px] lg:text-[25px] md:text-[20px] text-[18px] lg:leading-[50px] md:leading-[40px] leading-[30px];
+  }
+  .heading1 {
+    @apply lg:text-[32px] md:text-[22px] text-[18px] lg:leading-[40px] md:leading-[30px] sm:leading-[20px];
+  }
+  .heading2 {
+    @apply lg:text-[28px] md:text-[20px] text-[18px] lg:leading-[40px] md:leading-[30px] sm:leading-[20px];
+  }
+  .heading3 {
+    @apply lg:text-[24px] md:text-[18px] text-[12px] lg:leading-[32px] md:leading-[20px] sm:leading-[15px];
+  }
+  .heading4 {
+    @apply lg:text-[20px] md:text-[16px] text-[12px] lg:leading-[32px] md:leading-[20px] sm:leading-[15px];
+  }
+  .text1 {
+    @apply lg:text-[16px] md:text-[14px] text-[12px] lg:leading-[32px] md:leading-[20px] sm:leading-[16px];
+  }
+  .text2 {
+    @apply lg:text-[14px] md:text-[13px] text-[12px] lg:leading-[32px] md:leading-[20px] sm:leading-[16px];
+  }
+  .text3 {
+    @apply lg:text-[12px] md:text-[11px] text-[10px] lg:leading-[30px] md:leading-[20px] sm:leading-[16px];
+  }
+}

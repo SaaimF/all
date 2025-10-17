@@ -1,0 +1,158 @@
+"use client";
+
+import Image from "next/image";
+import { motion } from "framer-motion";
+import { clsx } from "clsx";
+
+export default function HeroSection({
+  title,
+  title2,
+  highlight1,
+  highlight2,
+  description,
+  ctaText,
+  ctaLink,
+  backgroundGif,
+  floatingImage,
+  floatingImageURL,
+  floatingType = "image", // "image" or "video"
+  isBlack = false,
+  img,
+  highlight3,
+  title3,
+  position = "center",
+}) {
+  return (
+    <section
+      className={clsx(
+        "relative w-full flex items-center justify-center overflow-hidden py-20",
+        isBlack ? "bg-card" : "bg-white"
+      )}
+    >
+      {/* Background GIF */}
+      <motion.div
+        initial={{ scale: 0.9, opacity: 0 }}
+        animate={{ scale: 1, opacity: 0.2 }}
+        transition={{ duration: 1.5, ease: "easeOut" }}
+        className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none"
+      >
+        <Image
+          src={backgroundGif}
+          alt="Background GIF"
+          width={1200}
+          height={1200}
+          className="object-cover scale-150 border-2 border-black w-full h-full"
+          unoptimized
+        />
+      </motion.div>
+
+      {/* Main Content */}
+      <div className="relative z-10 container mx-auto px-4 sm:px-5 md:px-8 lg:px-10 flex flex-col-reverse md:flex-row items-center justify-between gap-6 md:gap-8 xl:gap-10">
+        {/* Left Side Text */}
+        <motion.div
+          initial={{ x: -60, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ delay: 0.3, duration: 1, ease: "easeOut" }}
+          className="max-w-2xl space-y-3 sm:space-y-5"
+        >
+          <h1
+            className={clsx(
+              "font-tunnels font-bold leading-[90%]",
+              "text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl",
+              isBlack ? "text-white" : "text-primary"
+            )}
+          >
+            {title} <span className="text-secondary">{highlight1}</span>
+            <br />
+            {title2} <span className="text-secondary">{highlight2}</span>
+            {title3} <span className="text-secondary">{highlight3}</span>
+          </h1>
+
+          {description && (
+            <p
+              className={clsx(
+                "leading-relaxed",
+                "text-sm sm:text-base md:text-lg font-medium md:w-sm lg:w-lg",
+                isBlack ? "text-white/80" : "text-gray-700"
+              )}
+            >
+              {description}
+            </p>
+          )}
+
+          {ctaText && (
+            <motion.a
+              href={ctaLink}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className={clsx(
+                "inline-block font-medium rounded-full transition duration-300",
+                "px-3 py-1.5 sm:px-4 sm:py-2 md:px-5 md:py-2.5 lg:px-6 lg:py-3",
+                "text-xs sm:text-sm md:text-base lg:text-base",
+                "bg-secondary text-white hover:bg-red-700"
+              )}
+            >
+              {ctaText}
+            </motion.a>
+          )}
+        </motion.div>
+
+        {img}
+
+        {/* Right Side Floating Image or Video */}
+        <motion.div
+          initial={{ y: position === "top" ? -80 : 80, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.6, duration: 1, ease: "easeOut" }}
+          className={clsx(
+            "relative w-full max-w-sm sm:max-w-md md:max-w-2xl lg:max-w-xl xl:max-w-xl",
+            position === "center"
+              ? "translate-y-0"
+              : position === "top"
+              ? "-translate-y-20"
+              : position === "bottom"
+              ? "md:translate-y-[5.5rem]"
+              : ""
+          )}
+        >
+          {floatingImage ? (
+            floatingImage
+          ) : (
+            <motion.div
+              animate={{ y: [0, position === "bottom" ? 0 : 15, 0] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            >
+              {floatingImageURL &&
+              floatingType === "video" &&
+              !floatingImageURL.endsWith(".mov") ? (
+                <video
+                  src={floatingImageURL}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="w-full h-auto drop-shadow-2xl rounded-xl"
+                />
+              ) : floatingType === "video" &&
+                floatingImageURL.endsWith(".mov") ? (
+                <p className="text-red-500 text-justify">
+                  `.mov` videos aren't supported in browsers. Please use `.mp4`
+                  or `.webm`.
+                </p>
+              ) : (
+                <Image
+                  src={floatingImageURL}
+                  alt="Floating Image"
+                  width={1000}
+                  height={1000}
+                  className="w-full h-auto drop-shadow-2xl"
+                  priority
+                />
+              )}
+            </motion.div>
+          )}
+        </motion.div>
+      </div>
+    </section>
+  );
+}

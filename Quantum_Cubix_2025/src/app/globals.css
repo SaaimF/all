@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "TT Tunnels";
+  src: url("/tt_tunnels (1)/TT Tunnels Trial Black.otf") format("opentype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme inline {
+  --color-primary: #323232;
+  --color-secondary: #d62e49;
+  --color-card: #323232;
+  --font-poppins: var(--font-poppins);
+  --font-tunnels: var(--font-tunnels);
+
+}
+
+.hexagon {
+  width: 10px;
+  height: 10px;
+  background: none;
+  border: 3px solid white;
+  clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+}
+
+.Mask {
+  mask-image: linear-gradient(white 25%, black 80%);
+  mask-mode: luminance;
+  /* mask-image: url("/images/alpha-mask.png"); */
+  /* mask-size: 80%; */
+  /* mask-repeat: round; */
+}
+.heading1 {
+  @apply font-tunnels font-bold text-center text-white
+         text-[2.25rem] sm:text-[2.5rem] md:text-[3.5rem] lg:text-[4.5rem] xl:text-[5rem]
+         leading-[2.75rem] sm:leading-[3rem] md:leading-[4rem] lg:leading-[5rem] xl:leading-[5.5rem];
+}
+
+.heading1_5 {
+  @apply font-tunnels font-semibold text-center text-white
+         text-[1.75rem] sm:text-[2rem] md:text-[2.5rem] lg:text-[3rem] xl:text-[3.25rem]
+         leading-[2.25rem] sm:leading-[2.5rem] md:leading-[3rem] lg:leading-[3.5rem] xl:leading-[4rem];
+}
+
+.heading2 {
+  @apply text-2xl sm:text-3xl md:text-4xl font-semibold font-tunnels text-secondary;
+}
+
+.ourProcessHeading {
+  @apply text-xl sm:text-3xl md:text-xl font-semibold font-tunnels text-secondary;
+}
+.paragraph {
+  @apply text-xs sm:text-sm md:text-base   text-gray-800 leading-relaxed !text-justify;
+}
+.ourProcessParagraph {
+  @apply text-xs sm:text-sm md:text-[0.5rem] lg:text-xs  text-white leading-relaxed ;
+
+}
+/* Increase height of slider */
+.panorama-slider{
+  padding: 0;
+}
+.panorama-slider .swiper {
+  height: 500px !important; /* Adjust as needed */
+}
+.swiper-wrapper {
+  padding-bottom: 30px !important;
+}
+.swiper-pagination {
+  padding-bottom: 20px !important;
+}
+.swiper-pagination-bullet {
+  width: 20px !important;
+  height: 20px !important;
+  background: #ff0000 !important;
+  opacity: 1;
+  margin: 0 6px !important;
+  transition: background 0.3s ease, transform 0.3s ease;
+  border-radius: 50%;
+}
+@media screen and (min-width: 2560px) and (max-width: 2560px) {
+   .panorama-slider .swiper {
+    height: 300px !important;
+  }
+}
+/* Responsive for tablets and smaller devices */
+@media (max-width: 1024px) {
+  .panorama-slider .swiper {
+    height: 400px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .panorama-slider .swiper {
+    height: 300px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .panorama-slider .swiper {
+    height: 220px !important;
+  }
+
+  /* Optional: Adjust bullet size and spacing for smaller screens */
+  .swiper-pagination-bullet {
+    width: 12px !important;
+    height: 12px !important;
+    margin: 0 4px !important;
+  }
+}
+/* Panorama scaling effect */
+.panorama-slider .swiper-slide {
+  transition: transform 0.3s ease;
+  transform: scale(0.85);
+  opacity: 0.6;
+}
+
+.panorama-slider .swiper-slide-active {
+  transform: scale(1.15);
+  opacity: 1;
+  z-index: 10;
+}
+
+/* Fix pagination */
+.swiper-pagination {
+  /* bottom: -10px !important; */
+  text-align: center;
+  /* width: 20px !important;
+  height: 20px !important; */
+}
+
+/* Red active bullet */
+
+.swiper-pagination-bullet-active {
+  background: #d92743 !important;
+}
+
+/* Optional: round edges of slides */
+.panorama-slider .slide-image {
+  object-fit: contain !important;
+  object-position: top;
+  width: 100%;
+}
+.loader {
+  width: calc(100px - 14px);
+  height: 50px;
+  border-radius: 50px;
+  background: 
+   radial-gradient(farthest-side,#0000 calc(100% - 15px),#ccc calc(100% - 14px) 99%,#0000) left,
+   radial-gradient(farthest-side,#0000 calc(100% - 15px),#ccc calc(100% - 14px) 99%,#0000) right;
+  background-size: calc(50% + 7px) 100%;
+  background-repeat: no-repeat;
+  position: relative;
+  animation: l10-0 1s infinite linear;
+}
+.loader:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto; 
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f03355;
+  transform-origin: -14px 50%;
+  animation: l10-1 0.5s infinite linear;
+}
+@keyframes l10-0 { 
+    0%,49.99% { transform:scaleX(1)}
+    50%,100% { transform:scaleX(-1)} 
+}
+@keyframes l10-1 { 
+    100% { transform:rotate(1turn)} 
+}
+.swiper-button-next,
+.swiper-button-prev {
+  display: none !important;
+}
+
+.swiper-3d .swiper-slide-shadow-left {
+  display: none;
+}
+.swiper-3d .swiper-slide-shadow-right {
+  display: none;
+}
+
+.textStroke{
+  -webkit-text-stroke: 3px white
+}

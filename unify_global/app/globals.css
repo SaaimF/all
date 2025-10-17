@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap');
+@import "tailwindcss";
+
+/* ===== Custom Colors ===== */
+
+:root {
+  /* Color */
+  --primary: #00f4c5;
+  --secondary: #353535;
+  --bg-secondary: #ddf5f1;
+  --lightbg: #0000004f;
+
+
+  /* Fonts */
+  --font-merriweather: 'Merriweather';
+}
+
+
+@theme inline {
+  --color-secondary: var(--secondary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-primary: var(--primary);
+  --color-lightbg: var(--lightbg);
+  --font-merriweather: var(--font-merriweather);
+  --font-poppins: var(--font-poppins);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-spins: spins 15s infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+}
+
+/* ===== Custom Typography ===== */
+@layer utilities {
+  .main-heading {
+    @apply text-[30px] md:text-[60px] lg:text-[90px] leading-[2rem] md:leading-[4rem] lg:leading-[6rem];
+  }
+
+  .sub-heading {
+    @apply text-[28px] md:text-[30px] lg:text-[48px] leading-[24px] md:leading-[38px] lg:leading-[60px];
+  }
+
+  .pre-heading {
+    @apply text-[18px] md:text-[20px] lg:text-[25px] xl:text-[35px] 2xl:text-[40px]
+           leading-[30px] md:leading-[40px] lg:leading-[50px];
+  }
+
+  .heading1 {
+    @apply text-[18px] md:text-[22px] lg:text-[32px] leading-[20px] md:leading-[30px] lg:leading-[40px];
+  }
+
+  .heading2 {
+    @apply text-[18px] md:text-[20px] lg:text-[28px] leading-[20px] md:leading-[30px] lg:leading-[40px];
+  }
+
+  .heading3 {
+    @apply text-[12px] md:text-[18px] lg:text-[24px] leading-[15px] md:leading-[20px] lg:leading-[32px];
+  }
+
+  .heading4 {
+    @apply text-[12px] md:text-[16px] lg:text-[20px] leading-[15px] md:leading-[20px] lg:leading-[32px];
+  }
+
+  .text1 {
+    @apply text-[12px] md:text-[14px] lg:text-[16px] leading-[16px] md:leading-[20px] lg:leading-[32px];
+  }
+
+  .text2 {
+    @apply text-[12px] md:text-[13px] lg:text-[14px] leading-[16px] md:leading-[20px] lg:leading-[32px];
+  }
+
+  .text3 {
+    @apply text-[10px] md:text-[11px] lg:text-[12px] leading-[16px] md:leading-[20px] lg:leading-[30px];
+  }
+}
+
+
+@keyframes marquee {
+  0%   { transform: translateX(0%); }
+  100% { transform: translateX(-100%); }
+}
+
+@keyframes marquee-vertical {
+  0%   { transform: translateY(0%); }
+  100% { transform: translateY(-100%); }
+}
+
+.animate-marquee {
+  animation: marquee var(--duration) linear infinite;
+}
+
+.animate-marquee-vertical {
+  animation: marquee-vertical var(--duration) linear infinite;
+}
+
+
+
+
+
+
+
+
+
+
+/* @theme {
+  --color-yellow: #e6bb4e;
+  --color-moonGlow: #ffffd6;
+  --color-goldenrod: #eed37b;
+  --color-darkblues: #2e384d;
+  --color-main: #121212;
+  --color-whiteSmoke: #f4f4f4;
+  --color-jasper: #e03a3a;
+  --color-talishBlue: #f4f6fc;
+  --color-boulder: #777777;
+  --color-frenchGray: #bebebe;
+  --color-balticSea: #1f222a;
+  --color-supernova: #ffc700;
+  --color-torchRed: #f0142f;
+  --color-lightGray: #d9d9d9;
+  --color-coralRed: #ef4444;
+  --color-lightpink: #fecaca;
+  --color-alineGreen: #52c41a;
+  --color-lightSega: #b7eb8f;
+  --color-bianca: #f6ffed;
+  --color-mercury: #e5e5e5;
+  --color-whiteColor: #EDEDED;
+  --color-blackColor: #000000;
+  --color-lightGray: #EEEEEE;
+  --color-lightRed: #FF2F2F;
+  --color-ceramic: #dbdbdb6e;
+  --color-Vibrant: #07DB0E;
+  --color-Moderate: #FFA52F;
+  --color-Blue: #1E5EFF;
+} */

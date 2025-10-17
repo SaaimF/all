@@ -1,0 +1,17 @@
+RewriteEngine On
+# ------------------------
+# :closed_lock_with_key: Force HTTPS
+# ------------------------
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# ------------------------
+# :globe_with_meridians: Redirect www to non-www
+# ------------------------
+RewriteCond %{HTTP_HOST} ^www\.devdesignstudiohub\.com$ [NC]
+RewriteRule ^(.*)$ https://devdesignstudiohub.com/$1 [L,R=301]
+# ------------------------
+# :atom_symbol: SPA support: Rewrite all to index.html (for Next.js routing)
+# ------------------------
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ /index.html [L]
